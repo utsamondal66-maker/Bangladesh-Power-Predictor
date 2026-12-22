@@ -25,10 +25,22 @@ DEMAND_COLS = {r: f"{r}_demand" for r in REGIONS}
 SHED_COLS = {r: f"{r}_shed" for r in REGIONS}
 
 
+
 def load_raw(path=DATA_PATH):
     """Read the CSV and parse the Date column."""
+
+    path = Path(path)
+
+    if not path.exists():
+        raise FileNotFoundError(
+            f"Electricity dataset not found at: {path}. "
+            "Please check the dataset folder and filename."
+        )
+
     df = pd.read_csv(path, parse_dates=["Date"])
+
     return df
+
 
 
 def clean_data(path=DATA_PATH, verbose=False):
