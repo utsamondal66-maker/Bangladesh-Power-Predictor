@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 
 BASE_DIR = Path(__file__).resolve().parent
-DATA_PATH = BASE_DIR / "dataset" / "electricity.csv"
+DATA_PATH = BASE_DIR / "electricity.csv"
 FUTURE_HOLIDAYS_PATH = BASE_DIR / "dataset" / "future_holidays.csv"
 
 REGIONS = [
