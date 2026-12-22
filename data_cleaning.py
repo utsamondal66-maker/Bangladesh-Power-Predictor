@@ -54,8 +54,17 @@ def clean_data(path=DATA_PATH, verbose=False):
             - imputed       (True when the day's demand values were filled in)
     report : dict with counts of what was fixed (shown in the README / console)
     """
+    
     raw = load_raw(path)
+
+    # Check whether Date column exists
+    if "Date" not in raw.columns:
+        raise ValueError(
+            "Dataset must contain a 'Date' column."
+        )
+
     report = {"raw_rows": len(raw)}
+
 
     # 1. Sort, drop duplicate dates (keep the last record for a date)
     raw = raw.sort_values("Date")
